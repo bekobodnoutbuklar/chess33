@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" width="450" height="450">
+  <defs>
+    <linearGradient id="blackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2a2a2a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blackGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#151515;stop-opacity:1" />
+    </linearGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Base -->
+    <ellipse cx="225" cy="410" rx="90" ry="18" fill="url(#blackGradDark)"/>
+    <path d="M135 390 L135 350 Q135 330 155 330 L295 330 Q315 330 315 350 L315 390 Z" fill="url(#blackGrad)"/>
+    <path d="M155 330 L155 280 Q155 260 175 260 L275 260 Q295 260 295 280 L295 330 Z" fill="url(#blackGrad)"/>
+    
+    <!-- Body -->
+    <path d="M175 260 L175 170 Q175 140 200 140 L250 140 Q275 140 275 170 L275 260 Z" fill="url(#blackGrad)"/>
+    
+    <!-- Mitre top -->
+    <path d="M225 70 L185 140 L265 140 Z" fill="url(#blackGrad)"/>
+    <path d="M225 70 L190 135 L260 135 Z" fill="url(#blackGradDark)" opacity="0.5"/>
+    
+    <!-- Cross on mitre -->
+    <path d="M220 90 L230 90 L230 75 L245 75 L245 90 L260 90 L260 100 L245 100 L245 115 L230 115 L230 100 L220 100 Z" fill="#3a3a3a"/>
+    
+    <!-- Face hint -->
+    <ellipse cx="212" cy="155" rx="5" ry="7" fill="#4a4a4a" opacity="0.3"/>
+    <ellipse cx="238" cy="155" rx="5" ry="7" fill="#4a4a4a" opacity="0.3"/>
+  </g>
+</svg>

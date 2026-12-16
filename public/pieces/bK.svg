@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" width="450" height="450">
+  <defs>
+    <linearGradient id="blackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2a2a2a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blackGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#151515;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blackHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5a5a5a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:1" />
+    </linearGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Base -->
+    <ellipse cx="225" cy="410" rx="90" ry="18" fill="url(#blackGradDark)"/>
+    <path d="M135 390 L135 350 Q135 330 155 330 L295 330 Q315 330 315 350 L315 390 Z" fill="url(#blackGrad)"/>
+    <path d="M155 330 L155 280 Q155 260 175 260 L275 260 Q295 260 295 280 L295 330 Z" fill="url(#blackGrad)"/>
+    
+    <!-- Body -->
+    <path d="M175 260 L175 180 Q175 150 200 150 L250 150 Q275 150 275 180 L275 260 Z" fill="url(#blackGrad)"/>
+    
+    <!-- Neck -->
+    <path d="M200 150 L205 120 Q210 100 225 100 Q240 100 245 120 L250 150 Z" fill="url(#blackGrad)"/>
+    
+    <!-- Head -->
+    <ellipse cx="225" cy="85" rx="40" ry="35" fill="url(#blackGrad)"/>
+    
+    <!-- Crown details -->
+    <path d="M195 70 Q205 50 225 55 Q245 50 255 70" stroke="#4a4a4a" stroke-width="3" fill="none"/>
+    <circle cx="205" cy="50" r="4" fill="#3a3a3a"/>
+    <circle cx="225" cy="55" r="5" fill="#3a3a3a"/>
+    <circle cx="245" cy="50" r="4" fill="#3a3a3a"/>
+    
+    <!-- Cross on top -->
+    <path d="M220 45 L230 45 L230 30 L240 30 L240 45 L255 45 L255 55 L240 55 L240 70 L230 70 L230 55 L220 55 Z" fill="#3a3a3a"/>
+    
+    <!-- Face details -->
+    <ellipse cx="212" cy="80" rx="6" ry="8" fill="#4a4a4a" opacity="0.3"/>
+    <ellipse cx="238" cy="80" rx="6" ry="8" fill="#4a4a4a" opacity="0.3"/>
+    
+    <!-- Collar -->
+    <path d="M185 160 Q200 145 225 145 Q250 145 265 160" stroke="#4a4a4a" stroke-width="2" fill="none" opacity="0.5"/>
+  </g>
+</svg>

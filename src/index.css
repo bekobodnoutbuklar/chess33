@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply h-full overflow-hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply h-full m-0 bg-ui-bg text-ui-text font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  #root {
+    @apply h-full w-full flex flex-col;
+  }
+}
+
+@layer components {
+  .board-square {
+    @apply relative flex items-center justify-center select-none touch-none;
+    width: 12.5%;
+    height: 12.5%;
+  }
+  
+  .board-square.light {
+    @apply bg-board-light;
+  }
+  
+  .board-square.dark {
+    @apply bg-board-dark;
+  }
+  
+  .board-square.last-move.light {
+    @apply bg-board-lightAlt;
+  }
+  
+  .board-square.last-move.dark {
+    @apply bg-board-darkAlt;
+  }
+  
+  .board-square.check {
+    @apply animate-check-pulse;
+  }
+  
+  .board-square.valid-move {
+    @apply relative;
+  }
+  
+  .board-square.valid-move::after {
+    content: '';
+    @apply absolute rounded-full bg-ui-accent/40;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+  }
+  
+  .board-square.valid-move.capture::after {
+    @apply bg-transparent border-2 border-ui-accent;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  
+  .piece {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none;
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    transition: transform 0.2s ease-out;
+  }
+  
+  .piece.moving {
+    @apply z-10 animate-piece-move;
+  }
+  
+  .piece.captured {
+    @apply animate-piece-capture;
+  }
+  
+  .timer-display {
+    @apply font-mono text-3xl md:text-4xl lg:text-5xl font-medium tabular-nums;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  
+  .timer-warning {
+    @apply text-timer-warning animate-pulse;
+  }
+  
+  .timer-critical {
+    @apply text-timer-critical animate-pulse;
+  }
+  
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-ui-accent focus:ring-offset-2 focus:ring-offset-ui-card
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-ui-accent text-ui-bg hover:bg-ui-accentHover;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-ui-card text-ui-text border border-ui-border hover:bg-ui-border;
+  }
+  
+  .btn-icon {
+    @apply p-2 rounded-lg bg-ui-card text-ui-text border border-ui-border 
+           hover:bg-ui-border transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-ui-accent focus:ring-offset-2 focus:ring-offset-ui-card;
+  }
+  
+  .player-panel {
+    @apply flex flex-col items-center gap-2 p-3 md:p-4 bg-ui-card border border-ui-border rounded-xl;
+  }
+  
+  .player-name {
+    @apply text-sm md:text-base font-medium text-ui-text;
+  }
+  
+  .player-turn-indicator {
+    @apply w-2 h-2 rounded-full bg-ui-accent animate-pulse;
+  }
+  
+  .game-over-modal {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in;
+  }
+  
+  .game-over-content {
+    @apply bg-ui-card border border-ui-border rounded-2xl p-6 md:p-8 w-full max-w-md mx-4 animate-slide-up;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-ui-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-ui-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ui-muted;
+}
+
+/* Selection */
+::selection {
+  @apply bg-ui-accent/30 text-ui-text;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-ui-accent ring-offset-2 ring-offset-ui-card;
+}
+
+/* Prevent text selection on game elements */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Touch action manipulation for board */
+.touch-manipulation {
+  touch-action: manipulation;
+}
