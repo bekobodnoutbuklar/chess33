@@ -1,196 +1,120 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   * {
-    @apply box-border;
+    box-sizing: border-box;
   }
-  
+
   html {
-    @apply h-full overflow-hidden;
+    height: 100%;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
   }
-  
+
   body {
-    @apply h-full m-0 bg-ui-bg text-ui-text font-sans antialiased;
+    height: 100%;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: 'Inter', system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  
+
   #root {
-    @apply h-full w-full flex flex-col;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: var(--foreground);
+  }
+
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --card: #f8fafc;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #6366f1;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #a855f7;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #6366f1;
+    --radius: 0.75rem;
+    --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.35);
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --card: #0b1120;
+    --card-foreground: #f8fafc;
+    --popover: #0b1120;
+    --popover-foreground: #f8fafc;
+    --primary: #818cf8;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #f8fafc;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #c084fc;
+    --accent-foreground: #ffffff;
+    --destructive: #f87171;
+    --destructive-foreground: #ffffff;
+    --border: #334155;
+    --input: #334155;
+    --ring: #818cf8;
+    --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.35);
   }
 }
 
-@layer components {
-  .board-square {
-    @apply relative flex items-center justify-center select-none touch-none;
-    width: 12.5%;
-    height: 12.5%;
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
   }
-  
-  .board-square.light {
-    @apply bg-board-light;
-  }
-  
-  .board-square.dark {
-    @apply bg-board-dark;
-  }
-  
-  .board-square.last-move.light {
-    @apply bg-board-lightAlt;
-  }
-  
-  .board-square.last-move.dark {
-    @apply bg-board-darkAlt;
-  }
-  
-  .board-square.check {
-    @apply animate-check-pulse;
-  }
-  
-  .board-square.valid-move {
-    @apply relative;
-  }
-  
-  .board-square.valid-move::after {
-    content: '';
-    @apply absolute rounded-full bg-ui-accent/40;
-    width: 24px;
-    height: 24px;
-    pointer-events: none;
-  }
-  
-  .board-square.valid-move.capture::after {
-    @apply bg-transparent border-2 border-ui-accent;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-  }
-  
-  .piece {
-    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none;
-    width: 85%;
-    height: 85%;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-    transition: transform 0.2s ease-out;
-  }
-  
-  .piece.moving {
-    @apply z-10 animate-piece-move;
-  }
-  
-  .piece.captured {
-    @apply animate-piece-capture;
-  }
-  
-  .timer-display {
-    @apply font-mono text-3xl md:text-4xl lg:text-5xl font-medium tabular-nums;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-  }
-  
-  .timer-warning {
-    @apply text-timer-warning animate-pulse;
-  }
-  
-  .timer-critical {
-    @apply text-timer-critical animate-pulse;
-  }
-  
-  .btn {
-    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 
-           focus:outline-none focus:ring-2 focus:ring-ui-accent focus:ring-offset-2 focus:ring-offset-ui-card
-           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  
-  .btn-primary {
-    @apply btn bg-ui-accent text-ui-bg hover:bg-ui-accentHover;
-  }
-  
-  .btn-secondary {
-    @apply btn bg-ui-card text-ui-text border border-ui-border hover:bg-ui-border;
-  }
-  
-  .btn-icon {
-    @apply p-2 rounded-lg bg-ui-card text-ui-text border border-ui-border 
-           hover:bg-ui-border transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-ui-accent focus:ring-offset-2 focus:ring-offset-ui-card;
-  }
-  
-  .player-panel {
-    @apply flex flex-col items-center gap-2 p-3 md:p-4 bg-ui-card border border-ui-border rounded-xl;
-  }
-  
-  .player-name {
-    @apply text-sm md:text-base font-medium text-ui-text;
-  }
-  
-  .player-turn-indicator {
-    @apply w-2 h-2 rounded-full bg-ui-accent animate-pulse;
-  }
-  
-  .game-over-modal {
-    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in;
-  }
-  
-  .game-over-content {
-    @apply bg-ui-card border border-ui-border rounded-2xl p-6 md:p-8 w-full max-w-md mx-4 animate-slide-up;
-  }
-}
 
-@layer utilities {
-  .perspective-1000 {
-    perspective: 1000px;
+  ::-webkit-scrollbar-track {
+    background-color: var(--background);
   }
-  
-  .transform-style-3d {
-    transform-style: preserve-3d;
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
   }
-  
-  .backface-hidden {
-    backface-visibility: hidden;
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.4);
   }
-}
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring), 0 0 0 4px var(--background);
+  }
 
-::-webkit-scrollbar-track {
-  @apply bg-ui-bg;
-}
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+  }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-ui-border rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-ui-muted;
-}
-
-/* Selection */
-::selection {
-  @apply bg-ui-accent/30 text-ui-text;
-}
-
-/* Focus visible for accessibility */
-:focus-visible {
-  @apply outline-none ring-2 ring-ui-accent ring-offset-2 ring-offset-ui-card;
-}
-
-/* Prevent text selection on game elements */
-.no-select {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-/* Touch action manipulation for board */
-.touch-manipulation {
-  touch-action: manipulation;
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
 }

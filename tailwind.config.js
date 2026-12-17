@@ -7,68 +7,68 @@ export default {
   theme: {
     extend: {
       colors: {
-        board: {
-          light: '#f0d9b5',
-          dark: '#b58863',
-          lightAlt: '#fff3e0',
-          darkAlt: '#d4a574',
-        },
-        piece: {
-          white: '#ffffff',
-          black: '#1a1a1a',
-        },
-        timer: {
-          bg: '#1e1e1e',
-          text: '#ffffff',
-          warning: '#ff6b6b',
-          critical: '#ff3333',
-        },
-        ui: {
-          bg: '#0f0f0f',
-          card: '#1a1a1a',
-          border: '#333333',
-          text: '#eaeaea',
-          muted: '#888888',
-          accent: '#d4a574',
-          accentHover: '#c49564',
-        }
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        card: 'var(--card)',
+        'card-foreground': 'var(--card-foreground)',
+        popover: 'var(--popover)',
+        'popover-foreground': 'var(--popover-foreground)',
+        primary: 'var(--primary)',
+        'primary-foreground': 'var(--primary-foreground)',
+        secondary: 'var(--secondary)',
+        'secondary-foreground': 'var(--secondary-foreground)',
+        muted: 'var(--muted)',
+        'muted-foreground': 'var(--muted-foreground)',
+        accent: 'var(--accent)',
+        'accent-foreground': 'var(--accent-foreground)',
+        destructive: 'var(--destructive)',
+        'destructive-foreground': 'var(--destructive-foreground)',
+        border: 'var(--border)',
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
-        'piece-move': 'pieceMove 0.2s ease-out',
-        'piece-capture': 'pieceCapture 0.15s ease-out',
-        'check-pulse': 'checkPulse 1s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.2s ease-out',
-        'slide-up': 'slideUp 0.3s ease-out',
-        'scale-in': 'scaleIn 0.2s ease-out',
+        spin: 'spin 3s linear infinite',
+        'spin-slow': 'spin 6s linear infinite',
+        float: 'float 6s ease-in-out infinite',
+        'float-slow': 'float 8s ease-in-out infinite',
+        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+        'fade-in': 'fadeIn 0.4s ease-out',
+        'slide-up': 'slideUp 0.5s ease-out',
+        'scale-in': 'scaleIn 0.3s ease-out',
       },
       keyframes: {
-        pieceMove: {
-          '0%': { transform: 'translate(0, 0) scale(1)' },
-          '50%': { transform: 'translate(var(--tx, 0), var(--ty, 0)) scale(1.05)' },
-          '100%': { transform: 'translate(var(--tx, 0), var(--ty, 0)) scale(1)' },
+        spin: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         },
-        pieceCapture: {
-          '0%': { transform: 'scale(1)', opacity: '1' },
-          '100%': { transform: 'scale(0.8)', opacity: '0' },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
-        checkPulse: {
-          '0%, 100%': { boxShadow: '0 0 0 2px #ff6b6b, 0 0 0 4px rgba(255, 107, 107, 0.3)' },
-          '50%': { boxShadow: '0 0 0 4px #ff6b6b, 0 0 0 8px rgba(255, 107, 107, 0.5)' },
+        pulseGlow: {
+          '0%, 100%': { boxShadow: '0 0 20px var(--primary)/40' },
+          '50%': { boxShadow: '0 0 40px var(--primary)/70' },
         },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '0%': { opacity: '0', transform: 'scale(0.94)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
       },
